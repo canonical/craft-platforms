@@ -16,16 +16,12 @@ jobs:
   sphinx:
     runs-on: ubuntu-latest
     steps:
-      - name: Start UV install
-        run: |
-          sudo snap install --classic astral-uv --no-wait
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Finish UV install
-        run: |
-          sudo snap watch --last=install
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
       - name: Lint docs
         run: |
           make lint-docs
