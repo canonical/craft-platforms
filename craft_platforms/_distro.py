@@ -122,6 +122,12 @@ class DistroBase:
         )
 
     def __hash__(self) -> int:
+        # __eq__ allows a less-specific series to match a more-specific one (e.g.
+        # "12" == "12.1"), stopping its zip() at the shorter series. The first
+        # dot-separated component is therefore the only part always compared,
+        # and the only part guaranteed to be shared by any two equal DistroBases.
+        # Hashing on more than that (e.g. the full series) would give equal
+        # objects different hashes, breaking Python's hash/eq contract.
         return hash((self.distribution, self.series.split(".")[0]))
 
     def __lt__(self, other: object) -> bool:
