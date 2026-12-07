@@ -1,0 +1,41 @@
+name: Workshop tests
+on:
+  push:
+    branches:
+      - "main"
+      - "feature/*"
+      - "hotfix/*"
+      - "release/*"
+      - "renovate/*"
+  pull_request:
+    paths:
+      - ".workshop/**"
+      - ".github/workflows/workshop-tests.yaml"
+      - "pyproject.toml"
+      - "uv.lock"
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Launch workshop
+        uses: canonical/launch-workshop@v1
+        with:
+          workshop: dev
+          cache: |
+            uv:cache
+
+      - name: Run lint in workshop
+        run: workshop run dev lint
+
+      - name: Run tests across Python versions
+        run: workshop run dev test-pythons
