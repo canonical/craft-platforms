@@ -156,3 +156,6 @@ dmypy.json
 /.zed/
 # KDevelop
 /.kdev4/
+
+# Workshop lockfile
+.workshop.lock

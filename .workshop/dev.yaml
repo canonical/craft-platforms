@@ -1,0 +1,29 @@
+name: dev
+base: ubuntu@26.04
+sdks:
+  - name: uv
+    channel: latest/stable
+  - name: actionlint
+    channel: latest/stable
+  - name: tombi
+    channel: latest/stable
+  - name: prek
+    channel: latest/stable
+  - name: node
+    channel: latest/stable
+  - name: project-craft-platforms
+connections:
+  - plug: craft-platforms:venv
+    slot: uv:venv
+actions:
+  setup: make setup
+  clean: rm -rf /opt/venv/* /opt/venv/.[!.]* 2>/dev/null; make clean && make setup
+  test-fast: make test-fast
+  test-slow: make test-slow
+  test: make test
+  lint-code: make lint-code
+  lint-docs: make lint-docs
+  lint: make lint
+  format: make format
+  docs: make docs
+  pack: make pack
