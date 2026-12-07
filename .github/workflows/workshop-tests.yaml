@@ -43,5 +43,5 @@ jobs:
       - name: Run lint in workshop
         run: workshop run dev lint
 
-      - name: Run tests across Python versions
-        run: workshop run dev test-pythons
+      - name: Run tests in workshop
+        run: workshop run dev test
