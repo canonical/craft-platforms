@@ -1,0 +1,15 @@
+name: py39
+base: ubuntu@22.04
+sdks:
+  - name: uv
+    channel: latest/stable
+  - name: project-craft-platforms
+connections:
+  - plug: craft-platforms:venv
+    slot: uv:venv
+actions:
+  setup: uv sync --frozen --python 3.9 --group=dev
+  clean: rm -rf /opt/venv/* /opt/venv/.[!.]* 2>/dev/null; uv sync --frozen --python 3.9 --group=dev
+  test-fast: uv run --frozen --python 3.9 --group=dev pytest -m 'not slow' "$@"
+  test-slow: uv run --frozen --python 3.9 --group=dev pytest -m 'slow' "$@"
+  test: uv run --frozen --python 3.9 --group=dev pytest "$@"
