@@ -52,7 +52,7 @@ docs = [
   # sphinx_toolbox previously pulled this in transitively; pin it explicitly
   # now that sphinx_toolbox has been removed (see #271).
   "sphinx-autodoc-typehints",
-  "sphinx-lint~=1.0.0",
+  "sphinx-lint~=1.1.0",
   "sphinx-pydantic~=0.1.1",
   { include-group = "docs-sphinx-stack" },
 ]
