@@ -100,6 +100,36 @@ def test_distro_base_equality(base, other, expected):
     assert (other == base) == expected  # Ensure equality works both ways
 
 
+def test_distro_base_hash_matches_equal_but_less_specific_series():
+    """DistroBases that compare equal (even with mismatched specificity) must hash equal.
+
+    ALMA_NINE ("9") and ALMA_NINE_FOUR ("9.4") are `==` because a less-specific
+    series matches a more-specific one, per DistroBase.__eq__. Python requires
+    that objects comparing equal produce the same hash.
+    """
+    assert ALMA_NINE == ALMA_NINE_FOUR
+    assert hash(ALMA_NINE) == hash(ALMA_NINE_FOUR)
+
+
+@pytest.mark.parametrize(
+    ("base", "other"),
+    [
+        *[(distro, distro) for distro in ALL_DISTROS],
+        *[(distro, (distro.distribution, distro.series)) for distro in ALL_DISTROS],
+        (ALMA_NINE, ALMA_NINE_FOUR),
+    ],
+)
+def test_distro_base_hash_contract(base, other):
+    """hash(a) == hash(b) whenever a == b, per Python's hash/eq contract."""
+    other_base = (
+        other
+        if isinstance(other, craft_platforms.DistroBase)
+        else craft_platforms.DistroBase(*other)
+    )
+    assert base == other_base
+    assert hash(base) == hash(other_base)
+
+
 @pytest.mark.parametrize(
     ("smaller", "bigger"),
     [
