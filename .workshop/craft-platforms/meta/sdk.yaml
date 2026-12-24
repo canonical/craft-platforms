@@ -1,0 +1,9 @@
+name: craft-platforms
+version: "0.1"
+summary: In-project SDK with craft-platforms build/test dependencies
+description: |
+  SDK for craft-platforms development.
+plugs:
+  venv:
+    interface: mount
+    workshop-target: /opt/venv

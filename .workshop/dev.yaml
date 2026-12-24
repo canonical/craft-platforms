@@ -1,0 +1,35 @@
+name: dev
+base: ubuntu@26.04
+sdks:
+  - name: uv
+    channel: latest/stable
+  - name: actionlint
+    channel: latest/stable
+  - name: tombi
+    channel: latest/stable
+  - name: prek
+    channel: latest/stable
+  - name: node
+    channel: latest/stable
+  - name: project-craft-platforms
+connections:
+  - plug: craft-platforms:venv
+    slot: uv:venv
+actions:
+  setup: make setup
+  clean: rm -rf /opt/venv/* /opt/venv/.[!.]* "$HOME/.venvs" 2>/dev/null; make clean && make setup
+  test-fast: make test-fast
+  test-slow: make test-slow
+  test: make test
+  test-pythons: |
+    set -e
+    for py in 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.14t 3.15t; do
+      echo "=== Python $py ==="
+      UV_PROJECT_ENVIRONMENT="$HOME/.venvs/$py" uv run --frozen --python "$py" --group=dev pytest "$@"
+    done
+  lint-code: make lint-code
+  lint-docs: make lint-docs
+  lint: make lint
+  format: make format
+  docs: make docs
+  pack: make pack

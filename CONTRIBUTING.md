@@ -76,16 +76,22 @@ git remote add upstream https://github.com/canonical/craft-platforms
 git fetch upstream
 ```
 
-Inside the project directory, set up the virtual development environment and install all
-dependencies, linters, and testers:
+Craft Platforms development environments are handled with
+[Workshop](https://ubuntu.com/workshop), which you can install by running:
 
 ```bash
-make setup
-make lint
-make test
+sudo snap install workshop --classic
 ```
 
-If all linting and testing completes without errors, your local environment is ready.
+The `dev` workshop is based on Ubuntu 26.04 LTS and includes all tools for building,
+testing, linting, and formatting. To launch it, run:
+
+```bash
+workshop launch dev
+```
+
+After this, you can lint the code with `workshop run lint-code` or the documentation with
+`workshop run lint-docs`. Auto-formatting is available with `workshop run format`.
 
 ## Contribute a change
 
@@ -138,7 +144,7 @@ If you're making a change to a current release, run:
 ```bash
 git fetch upstream
 git checkout -b <new-branch-name> upstream/hotfix/<current-release>
-make setup
+workshop run setup
 ```
 
 If you're contributing to the next release, run:
@@ -147,7 +153,7 @@ If you're contributing to the next release, run:
 git checkout main
 git pull upstream main
 git checkout -b <new-branch-name>
-make setup
+workshop run setup
 ```
 
 The new branch name should be brief, at no more than 80 characters. Format your branch
@@ -219,33 +225,39 @@ during the review process.
 For low-complexity changes that require basic testing, run the fast tests:
 
 ```bash
-make test-fast
+workshop run test-fast
 ```
 
 For complex work, run the full test suite:
 
 ```bash
-make test
+workshop run test
+```
+
+To run the test suite across all supported Python versions (`3.8` through `3.15t`),
+run:
+
+```bash
+workshop run test-pythons
 ```
 
 When iterating and testing, it's a good practice to clean the local temporary files that
 the tests generate:
 
 ```bash
-make clean
+workshop run clean
 ```
 
 In rare instances, tests can fail in unpredictable ways, regardless of the state of your
-code. In such cases, it's best to delete your virtual environment and start over:
+code. In such cases, it's best to reset your virtual environment and start over:
 
 ```bash
-rm -rf .venv
-make clean
-make setup
+workshop run clean
+workshop run setup
 ```
 
-There are also special tests that are feature-specific. Run `make help` to view all of
-them.
+There are also special tests that are feature-specific. Run `workshop exec -- make help`
+to view all of them.
 
 ### Document the change
 
@@ -263,13 +275,13 @@ specifications.
 Once you've updated the documentation, build the site locally with:
 
 ```bash
-make docs
+workshop run docs
 ```
 
 Check for problems in the documentation with:
 
 ```bash
-make lint-docs
+workshop run lint-docs
 ```
 
 ### Push the branch and open a PR
